@@ -6,9 +6,15 @@ EMAIL="$3"
 
 echo -e "\nCreating account for $NAME with phone number $PHONE and email $EMAIL"
 
-mariadb -e "
-    USE hotel;
-
+OUTPUT=$(mariadb hotel -N -B -e "
     INSERT INTO customers (name, phone, email)
     VALUES ('$NAME', '$PHONE', '$EMAIL');
-"
+
+    SELECT LAST_INSERT_ID();
+" 2>&1)
+
+if [ $? -eq 0 ]; then
+    echo "Account created successfully. Your customer ID is: $OUTPUT"
+else
+    echo -e "Error creating account:\n$OUTPUT"
+fi
