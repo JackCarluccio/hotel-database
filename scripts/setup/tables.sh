@@ -59,6 +59,14 @@ CREATE TABLE bookings (
     FOREIGN KEY (room_number) REFERENCES rooms(room_number)
 );
 
+CREATE TABLE special_requests (
+    request_id INT PRIMARY KEY AUTO_INCREMENT,
+    request VARCHAR(255) NOT NULL,
+    reservation_id INT NOT NULL,
+
+    FOREIGN KEY (reservation_id) REFERENCES reservations(reservation_id)  
+);
+
 CREATE TABLE payments (
     payment_id INT PRIMARY KEY AUTO_INCREMENT,
     payment_information VARCHAR(255) NOT NULL,

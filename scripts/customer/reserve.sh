@@ -27,9 +27,25 @@ if [ -z "$AVAILABLE" ] || [ "$AVAILABLE" -le 0 ]; then
     exit 1
 fi
 
-mariadb hotel -e "
+OUTPUT=$(mariadb hotel -e "
     INSERT INTO reservations (customer_id, model_id, start_date, end_date)
     VALUES ($CUSTOMER_ID, $MODEL_ID, '$START_DATE', '$END_DATE');
-"
+
+    SELECT LAST_INSERT_ID();
+")
+
+RESERVATION_ID=$(echo "$OUTPUT" | tail -1)
+
+shift 4
+SPECIAL_REQUESTS=$#
+
+if [ "$SPECIAL_REQUESTS" -gt 0 ]; then
+    for REQUEST in "$@"; do
+        mariadb hotel -e "
+            INSERT INTO special_requests (request, reservation_id)
+            VALUES ('$REQUEST', $RESERVATION_ID);
+        "
+    done
+fi
 
 echo -e "\nReservation created successfully for customer ID $CUSTOMER_ID from $START_DATE to $END_DATE for model ID $MODEL_ID"
