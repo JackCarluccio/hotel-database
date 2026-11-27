@@ -15,6 +15,8 @@ OUTPUT=$(mariadb hotel -N -B -e "
 
 if [ $? -eq 0 ]; then
     echo "Account created successfully. Your customer ID is: $OUTPUT"
+    exit 0
 else
     echo -e "Error creating account:\n$OUTPUT"
+    exit 1
 fi
