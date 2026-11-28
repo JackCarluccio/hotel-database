@@ -5,9 +5,7 @@ MODEL_ID="$1"
 if [ -z "$MODEL_ID" ]; then
     echo -e "\nListing all features"
 
-    mariadb -e "
-        USE hotel;
-
+    mariadb hotel -e "
         SELECT
             features.name AS 'Name',
             features.description AS 'Description'
@@ -16,9 +14,7 @@ if [ -z "$MODEL_ID" ]; then
 else
     echo -e "\nListing features for model ID: $MODEL_ID"
 
-    mariadb -e "
-        USE hotel;
-
+    mariadb hotel -e "
         SELECT
             features.name AS 'Name',
             features.description AS 'Description'

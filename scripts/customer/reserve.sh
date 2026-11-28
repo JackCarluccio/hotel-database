@@ -17,14 +17,13 @@ AVAILABLE=$(mariadb hotel -N -B -e "
             SELECT COUNT(*)
             FROM rooms
             WHERE model_id = $MODEL_ID
-        )
-        -
-        (
+        ) - (
             SELECT COUNT(*)
             FROM reservations
             WHERE model_id = $MODEL_ID
                 AND start_date <= '$END_DATE'
-                AND end_date >= '$START_DATE');
+                AND end_date >= '$START_DATE'
+        );
 ")
 
 if [ -z "$AVAILABLE" ] || [ "$AVAILABLE" -le 0 ]; then

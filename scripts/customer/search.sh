@@ -30,9 +30,7 @@ fi
 
 echo -e "\nSearching for available room models from $START_DATE to $END_DATE with features: $*"
 
-mariadb -e "
-    USE hotel;
-
+mariadb hotel -e "
     SELECT
         models.model_id AS 'Model ID',
         models.type AS 'Room Type',
@@ -42,9 +40,7 @@ mariadb -e "
                 SELECT COUNT(*)
                 FROM rooms
                 WHERE rooms.model_id = models.model_id
-            )
-            -
-            (
+            ) - (
                 SELECT COUNT(*)
                 FROM reservations
                 WHERE reservations.model_id = models.model_id

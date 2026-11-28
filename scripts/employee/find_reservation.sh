@@ -28,8 +28,7 @@ RESERVATION_IDS=$(mariadb hotel -N -B -e "
     FROM reservations
     WHERE customer_id = $CUSTOMER_ID
         AND start_date <= '$SEARCH_DATE'
-        AND end_date >= '$SEARCH_DATE'
-    ;
+        AND end_date >= '$SEARCH_DATE';
 ")
 
 if [ -z "$RESERVATION_IDS" ]; then
