@@ -16,13 +16,18 @@ We identify the following users:
 
 * We assume there will be multiple users trying to make reservations, and one administrator at the hotel to manage all bookings or orders.
 * We assume there will be no system crashes or race conditions.
+* We assume all fields will not be null.
 * We assume a bash-script-based front-end system to manipulate data instead of using a fully graphical front end. This was discussed with the class instructor.
 
 ### 3. ER Diagram
 
+We derive the following ER relationship using the notation introduced in class:
+<img width="1972" height="1432" alt="image" src="https://github.com/user-attachments/assets/d9c89f0d-cecf-4154-9cd3-bc02124ed8a2" />
+
+
 ### 4. Relational Schema
 
-We derive the following (PK = primary key, FK = foreign key):
+Based on the ER diagram, we derive the following schemas (PK = primary key, FK = foreign key):
 
 
 `rooms`
@@ -92,8 +97,8 @@ We derive the following (PK = primary key, FK = foreign key):
 
 | Column | Data Type | Key |
 |---|---|---|
-| model_id | INT | PK, FK → models.model_id |
-| feature_id | INT | PK, FK → features.feature_id |
+| model_id | INT | FK → models.model_id |
+| feature_id | INT | FK → features.feature_id |
 
 **Primary Key:** (model_id, feature_id)
 
