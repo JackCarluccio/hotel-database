@@ -22,7 +22,8 @@ We identify the following users:
 ### 3. ER Diagram
 
 We derive the following ER relationship using the notation introduced in class:
-<img width="1972" height="1432" alt="image" src="https://github.com/user-attachments/assets/d9c89f0d-cecf-4154-9cd3-bc02124ed8a2" />
+<img width="1804" height="1368" alt="image" src="https://github.com/user-attachments/assets/83f6a63d-6227-4e1b-80ef-0ec591529604" />
+
 
 
 ### 4. Relational Schema
@@ -36,6 +37,7 @@ Based on the ER diagram, we derive the following schemas (PK = primary key, FK =
 |---|---|---|
 | room_number | INT | PK |
 | model_id | INT | FK → models.model_id |
+| resv_id | INT | FK → reservations.resv_id |
 
 ---
 
@@ -79,7 +81,6 @@ Based on the ER diagram, we derive the following schemas (PK = primary key, FK =
 | payment_id | INT | PK |
 | payment_information | TEXT | |
 | resv_id | INT | FK → reservations.resv_id |
-| type | VARCHAR(50) | |
 
 ---
 
@@ -123,10 +124,5 @@ Based on the ER diagram, we derive the following schemas (PK = primary key, FK =
 | request_list | TEXT | |
 
 ---
-
-
-
-
-### 5. 
 
 
