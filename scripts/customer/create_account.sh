@@ -4,7 +4,12 @@ NAME="$1"
 PHONE="$2"
 EMAIL="$3"
 
-echo -e "\nCreating account for $NAME with phone number $PHONE and email $EMAIL"
+if [ -z "$NAME" ] || [ -z "$PHONE" ] || [ -z "$EMAIL" ]; then
+    echo -e "Usage: $0 <name> <phone> <email>"
+    exit 1
+fi
+
+echo -e "Creating account for $NAME with phone number $PHONE and email $EMAIL"
 
 OUTPUT=$(mariadb hotel -N -B -e "
     INSERT INTO customers (name, phone, email)

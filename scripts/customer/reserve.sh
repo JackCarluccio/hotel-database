@@ -5,6 +5,11 @@ START_DATE="$2"
 END_DATE="$3"
 MODEL_ID="$4"
 
+if [ -z "$CUSTOMER_ID" ] || [ -z "$START_DATE" ] || [ -z "$END_DATE" ] || [ -z "$MODEL_ID" ]; then
+    echo -e "Usage: $0 <customer_id> <start_date> <end_date> <model_id> [special_request1] [special_request2] ..."
+    exit 1
+fi
+
 # Get number of available rooms for this query
 AVAILABLE=$(mariadb hotel -N -B -e "
     SELECT

@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 
-mariadb <<EOF
-
-USE hotel;
+mariadb hotel<<EOF
 
 INSERT INTO features (name, description) VALUES
     ('Wi-Fi', 'High-speed wireless internet access'),

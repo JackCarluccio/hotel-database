@@ -3,6 +3,11 @@
 START_DATE="$1"
 END_DATE="$2"
 
+if [ -z "$START_DATE" ] || [ -z "$END_DATE" ]; then
+    echo -e "Usage: $0 <start_date> <end_date> [feature1] [feature2] ..."
+    exit 1
+fi
+
 shift 2
 FEATURE_COUNT=$#
 
