@@ -16,6 +16,7 @@ We identify the following users:
 
 * We assume there will be multiple users trying to make reservations, and one administrator at the hotel to manage all bookings or orders.
 * We assume there will be no system crashes or race conditions.
+* We assume a bash-script-based front-end system to manipulate data instead of using a fully graphical front end. This was discussed with the class instructor.
 
 ### 3. ER Diagram
 
@@ -23,77 +24,103 @@ We identify the following users:
 
 We derive the following (PK = primary key, FK = foreign key):
 
-**Table Name:** `room`
 
-| Column | Key |
-|---|---|
-| room_number | PK |
-| model_id | FK → models.model_id |
+`rooms`
 
-**Table Name:** `models`
+| Column | Data Type | Key |
+|---|---|---|
+| room_number | INT | PK |
+| model_id | INT | FK → models.model_id |
 
-| Column | Key |
-|---|---|
-| model_id | PK |
-| type | |
-| beds | |
+---
 
-**Table Name:** `reservation`
+`models`
 
-| Column | Key |
-|---|---|
-| resv_id | PK |
-| model_id | FK → models.model_id |
-| start_date | |
-| end_date | |
-| customer_id | FK → customer.customer_id |
+| Column | Data Type | Key |
+|---|---|---|
+| model_id | INT | PK |
+| type | VARCHAR(50) | |
+| beds | INT | |
+
+---
+
+`reservations`
+
+| Column | Data Type | Key |
+|---|---|---|
+| resv_id | INT | PK |
+| model_id | INT | FK → models.model_id |
+| start_date | DATE | |
+| end_date | DATE | |
+| customer_id | INT | FK → customers.customer_id |
+
+---
+
+`customers`
+
+| Column | Data Type | Key |
+|---|---|---|
+| customer_id | INT | PK |
+| name | VARCHAR(100) | |
+| phone | VARCHAR(20) | |
+| email | VARCHAR(255) | |
+
+---
+
+`payments`
+
+| Column | Data Type | Key |
+|---|---|---|
+| payment_id | INT | PK |
+| payment_information | TEXT | |
+| resv_id | INT | FK → reservations.resv_id |
+| type | VARCHAR(50) | |
+
+---
+
+`features`
+
+| Column | Data Type | Key |
+|---|---|---|
+| feature_id | INT | PK |
+| name | VARCHAR(100) | |
+| description | TEXT | |
+
+---
+
+`model_features`
+
+| Column | Data Type | Key |
+|---|---|---|
+| model_id | INT | PK, FK → models.model_id |
+| feature_id | INT | PK, FK → features.feature_id |
+
+**Primary Key:** (model_id, feature_id)
+
+---
+
+`bookings`
+
+| Column | Data Type | Key |
+|---|---|---|
+| booking_id | INT | PK |
+| resv_id | INT | FK → reservations.resv_id |
+| room_number | INT | FK → rooms.room_number |
+
+---
+
+`special_requests`
+
+| Column | Data Type | Key |
+|---|---|---|
+| request_id | INT | PK |
+| resv_id | INT | FK → reservations.resv_id |
+| request_list | TEXT | |
+
+---
 
 
-**Table Name:** `customer`
 
-| Column | Key |
-|---|---|
-| customer_id | PK |
-| name | |
-| phone | |
-| email | |
-
-
-**Table Name:** `payments`
-
-| Column | Key |
-|---|---|
-| payment_id | PK |
-| payment_information | |
-| resv_id | FK → reservation.resv_id |
-| type | |
-
-
-**Table Name:** `features`
-
-| Column | Key |
-|---|---|
-| feature_id | PK |
-| name | |
-| description | |
-
-
-**Table Name:** `booking`
-
-| Column | Key |
-|---|---|
-| booking_id | PK |
-| resv_id | FK → reservation.resv_id |
-| room_number | FK → room.room_number |
-
-
-**Table Name:** `special_request`
-
-| Column | Key |
-|---|---|
-| request_id | PK |
-| resv_id | FK → reservation.resv_id |
-| request_list | |
 
 ### 5. 
 
