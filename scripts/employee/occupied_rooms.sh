@@ -7,6 +7,7 @@ mariadb hotel -e "
         rooms.room_number AS 'Room Number',
         customers.name AS 'Customer Name',
         customers.phone AS 'Customer Phone',
+        customers.email AS 'Customer Email',
         models.type AS 'Model Type',
         reservations.start_date AS 'Check-in Date',
         reservations.end_date AS 'Check-out Date'
