@@ -16,7 +16,7 @@ We identify the following users:
 
 * We assume there will be multiple users trying to make reservations, and one administrator at the hotel to manage all bookings or orders.
 * We assume there will be no system crashes or race conditions.
-* We assume all fields will not be null.
+* We assume there will only be valid inputs and no malicious activities.
 * We assume a bash-script-based front-end system to manipulate data instead of using a fully graphical front end. This was discussed with the class instructor.
 
 ### 3. ER Diagram
