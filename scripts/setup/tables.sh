@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 
-mariadb <<EOF
-
-USE hotel;
+mariadb hotel<<EOF
 
 CREATE TABLE models (
     model_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -25,13 +23,6 @@ CREATE TABLE model_features (
     FOREIGN KEY (feature_id) REFERENCES features(feature_id)
 );
 
-CREATE TABLE rooms (
-    room_number INT PRIMARY KEY,
-    model_id INT NOT NULL,
-
-    FOREIGN KEY (model_id) REFERENCES models(model_id)
-);
-
 CREATE TABLE customers (
     customer_id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(100) NOT NULL,
@@ -48,6 +39,15 @@ CREATE TABLE reservations (
 
     FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
     FOREIGN KEY (model_id) REFERENCES models(model_id)
+);
+
+CREATE TABLE rooms (
+    room_number INT PRIMARY KEY,
+    model_id INT NOT NULL,
+    occupied_reservation_id INT DEFAULT NULL,
+
+    FOREIGN KEY (model_id) REFERENCES models(model_id),
+    FOREIGN KEY (occupied_reservation_id) REFERENCES reservations(reservation_id)
 );
 
 CREATE TABLE bookings (
