@@ -28,7 +28,7 @@ We derive the following ER relationship using the notation introduced in class:
 
 ### 4. Relational Schema
 
-Based on the ER diagram, we derive the following schemas (PK = primary key, FK = foreign key):
+Based on the ER diagram, we derive the following schemas (PK = primary key, FK = foreign key). It includes the table names, column names, data types, and key information. Jack added other possible constraints, such as `UNIQUE` or `AUTO_INCREMENT`, in his actual code.
 
 
 `rooms`
@@ -38,6 +38,8 @@ Based on the ER diagram, we derive the following schemas (PK = primary key, FK =
 | room_number | INT | PK |
 | model_id | INT | FK → models.model_id |
 | resv_id | INT | FK → reservations.resv_id |
+
+`resv_id` refers to the reservation currently occupying the room. This is the only field that defaults to NULL; we assume all other fields are NOT NULL.
 
 ---
 
@@ -69,8 +71,8 @@ Based on the ER diagram, we derive the following schemas (PK = primary key, FK =
 |---|---|---|
 | customer_id | INT | PK |
 | name | VARCHAR(100) | |
-| phone | VARCHAR(20) | |
-| email | VARCHAR(255) | |
+| phone | VARCHAR(15) | |
+| email | VARCHAR(100) | |
 
 ---
 
@@ -79,7 +81,7 @@ Based on the ER diagram, we derive the following schemas (PK = primary key, FK =
 | Column | Data Type | Key |
 |---|---|---|
 | payment_id | INT | PK |
-| payment_information | TEXT | |
+| payment_information | VARCHAR(255) | |
 | resv_id | INT | FK → reservations.resv_id |
 
 ---
@@ -90,7 +92,7 @@ Based on the ER diagram, we derive the following schemas (PK = primary key, FK =
 |---|---|---|
 | feature_id | INT | PK |
 | name | VARCHAR(100) | |
-| description | TEXT | |
+| description | VARCHAR(255) | |
 
 ---
 
@@ -121,7 +123,7 @@ Based on the ER diagram, we derive the following schemas (PK = primary key, FK =
 |---|---|---|
 | request_id | INT | PK |
 | resv_id | INT | FK → reservations.resv_id |
-| request_list | TEXT | |
+| request_list | VARCHAR(255) | |
 
 ---
 
