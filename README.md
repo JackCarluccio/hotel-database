@@ -296,7 +296,45 @@ redudancy that can be avoided using normalization.
 
 ### 6. Execution Examples
 
+The system includes many bash scripts which:
+
+Allows customers to:
+* Create an account
+* Browse all models
+* Search for models with criteria
+* List features of a certain model or all features in the hotel
+* Reserve a room
+
+Allows employees to:
+* Check customers in
+* Check customers out
+* View all customers checking in at a certain date
+* View all customers checking out at a certain date
+* Find a reservation and special requests
+* List all occupied rooms
+* Find overdue checkouts
+* Record payments
+
+Example workflow for a customer searching and creating a reservation:
+![Customer Workflow Example](/screenshots/customer_workflow.png "Customer Workflow Example")
+
+Example workflow for an employee searching for parties checking in, and checking in a reservation.
+![Employee Check-in Example](/screenshots/employee_check_in.png "Employee Check-in Example")
+
+Example workflow for an employee searching for overdue check outs, and checking out a room.
+![Employee Check-out Example](/screenshots/employee_check_out.png "Employee Check-out Example")
+
 ### 7. Testing and Errors
+
+To test the program's various scripts, they were ran with inputs that would cause an inconsistency in the database, such as attempting to create a reservation where there were not enough rooms to satisfy the request. To fix these inconsistencies, additional checks were made before modifying the database, such as verifying the available room count before making a reservation, or making sure a reservation hasnt already been checked in when trying to check it in.
+
+The strict database schema, where all fields but one are NOT NULL adds an additional layer of security since inputs of the wrong type will fail instead of corrupting the database. Furthermore, the scripts themselves have their own checks against null inputs.
+
+The system can correctly detect and handle the follow erroneous cases:
+* Creating an account with duplicate information (phone, email)
+* Creating a reservation where there is not an available room for the given time range
+* Attempting to check in a reservation that has already checked in
+* Attempting to check out a reservation that has already checked out
 
 ### 8. Limitations
 
@@ -370,4 +408,3 @@ world, there exists customers who are forgetful enough not to remember all three
 This can cause service disruption for the customer, thereby requiring the need of
 an employee to handle identifying information, instead of the system handling it for
 them, thereby causing a loss for the business.
-

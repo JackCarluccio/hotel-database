@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
 
-echo "Overdue checkouts are:"
+DATE="$1"
+
+# Use todays date unless a date is provided
+if [ -z "$DATE" ]; then
+    SQL_DATE="CURDATE()"
+    echo "Today's overdue checkouts are:"
+else
+    SQL_DATE="'$DATE'"
+    echo "Overdue checkouts on $DATE are:"
+fi
 
 mariadb hotel -e "
     SELECT
@@ -16,5 +25,5 @@ mariadb hotel -e "
         JOIN customers ON reservations.customer_id = customers.customer_id
         JOIN models ON rooms.model_id = models.model_id
     WHERE rooms.occupied_reservation_id IS NOT NULL
-        AND reservations.end_date < DATE_SUB(CURDATE(), INTERVAL 1 DAY);
+        AND reservations.end_date < DATE_SUB($SQL_DATE, INTERVAL 1 DAY);
 "
