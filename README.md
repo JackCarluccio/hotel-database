@@ -1,9 +1,9 @@
 # INFSCI1500 Final Project Report - Hotel
 
 ### Group members:
-* Brandon Yang
-* Jack Carluccio
-* Yanjia Chen
+* Brandon Yang - Confirming user application requirements, constructing the ER diagram, and deriving schemas. (1-4)
+* Jack Carluccio - Building scripts to achieve functionalities and testing. (6-7)
+* Yanjia Chen - Proving normal forms of the database and identifying limitations. (5 & 8)
 
 ### 1. Identification of Users
 
