@@ -318,13 +318,13 @@ Allows employees to:
 * Record payments
 
 Example workflow for a customer searching and creating a reservation:
-![Customer Workflow Example](/screenshots/customer_workflow.png "Customer Workflow Example")
+![Customer Workflow Example](https://raw.githubusercontent.com/JackCarluccio/hotel-database/main/screenshots/customer_workflow.png "Customer Workflow Example")
 
 Example workflow for an employee searching for parties checking in, and checking in a reservation.
-![Employee Check-in Example](/screenshots/employee_check_in.png "Employee Check-in Example")
+![Employee Check-in Example](https://raw.githubusercontent.com/JackCarluccio/hotel-database/main/screenshots/employee_check_in.png "Employee Check-in Example")
 
 Example workflow for an employee searching for overdue check outs, and checking out a room.
-![Employee Check-out Example](/screenshots/employee_check_out.png "Employee Check-out Example")
+![Employee Check-out Example](https://raw.githubusercontent.com/JackCarluccio/hotel-database/main/screenshots/employee_check_out.png "Employee Check-out Example")
 
 ### 7. Testing and Errors
 
