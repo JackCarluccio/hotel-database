@@ -22,7 +22,7 @@ We identify the following users:
 ### 3. ER Diagram
 
 We derive the following ER relationship using the notation introduced in class:
-<img width="1804" height="1368" alt="image" src="https://github.com/user-attachments/assets/83f6a63d-6227-4e1b-80ef-0ec591529604" />
+![ER Diagram](https://github.com/user-attachments/assets/83f6a63d-6227-4e1b-80ef-0ec591529604)
 
 
 
