@@ -10,7 +10,7 @@ mariadb hotel -e "
         customers.email AS 'Customer Email',
         models.type AS 'Model Type',
         reservations.start_date AS 'Check-in Date',
-        reservations.end_date AS 'Check-out Date'
+        DATE_ADD(reservations.end_date, INTERVAL 1 DAY) AS 'Check-out Date'
     FROM rooms
         JOIN reservations ON rooms.occupied_reservation_id = reservations.reservation_id
         JOIN customers ON reservations.customer_id = customers.customer_id
